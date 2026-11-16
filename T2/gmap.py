@@ -3,12 +3,15 @@ import pygame
 import sys, time, random
 from pyswip import Prolog, Functor, Variable, Query
 
+import os
 import pathlib
-current_path = str(pathlib.Path().resolve())
+current_path = str(pathlib.Path(__file__).resolve().parent)
+map_file = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
+os.chdir(current_path)
 
 elapsed_time = 0
 auto_play_tempo = 0.5
-auto_play = False # desligar para controlar manualmente
+auto_play = True
 show_map = False
 
 scale = 60
@@ -41,6 +44,9 @@ certezas = []
 pl_file = (current_path + '\\main.pl').replace('\\','/')
 prolog = Prolog()
 prolog.consult(pl_file)
+if map_file:
+    path_arg = map_file.as_posix().replace("'", "''")
+    list(prolog.query(f"carrega_mapa('{path_arg}')"))
 
 last_action = ""
 
@@ -58,13 +64,12 @@ def decisao():
 def exec_prolog(a):
     global last_action
     if a != "":
-        list(prolog.query(a))
+        list(prolog.query(f"passo_jogo({a})"))
     last_action = a
 
 def update_prolog():
     global player_pos, mapa, energia, pontuacao,visitados, show_map
 
-    list(prolog.query("atualiza_obs, verifica_player"))
 
     x = Variable()
     y = Variable()
@@ -254,15 +259,20 @@ def load():
 
 def update(dt, screen):
     
-    global elapsed_time
+    global elapsed_time, auto_play
     
     elapsed_time += dt
     
     if (elapsed_time / 1000) > auto_play_tempo:
         
         if auto_play and player_pos[2] != 'morto':
-            exec_prolog(decisao())
-            update_prolog()
+            acao = decisao()
+            if acao:
+                exec_prolog(acao)
+                update_prolog()
+            else:
+                auto_play = False
+                print(f"Fim da exploração automática. Pontuação final: {pontuacao}")
        
         elapsed_time = 0
         
