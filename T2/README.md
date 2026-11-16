@@ -6,11 +6,10 @@ python -m pip install pygame pyswip
 python gmap.py mapa_facil.pl
 
 ```
-
-=
-
-
-## Inferências lógicas
+Carlos Frederico Stern Sant'ana - 2511920 , 
+Luis Felipe Gadelha - 2210308
+Felipe Peixoto - 2211750
+Usamos : 
 
 1. A ausência de brisa, passos ou palmas descarta, respectivamente, poços, inimigos ou teletransportadores nos vizinhos ortogonais.
 2. Se um sinal foi percebido e resta um único vizinho candidato, ele contém o perigo correspondente.
