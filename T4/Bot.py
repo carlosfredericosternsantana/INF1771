@@ -35,7 +35,7 @@ class Bot():
 
     #Descomente para escolher uma cor
     #botcolor = (255,0,0)  # BOT COLOR
-    name = "INF1771 Bot Example1" # BOT NAME
+    name = "LigeirinhosBR"
     host = "atari.icad.puc-rio.br" # SERVER
     port = 8888
 
